@@ -1,8 +1,13 @@
 /* Reset odd gaps */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 /* Body & background */
-body, html {
+body,
+html {
   height: 100%;
   font-family: "Roboto Mono", monospace;
   background: #111;
@@ -29,7 +34,8 @@ body, html {
 .hero .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10,6,12,0.65); /* qora-yengil shaffof qatlam */
+  background: rgba(10, 6, 12, 0.65);
+  /* qora-yengil shaffof qatlam */
   backdrop-filter: blur(6px);
   z-index: 0;
 }
@@ -54,8 +60,8 @@ body, html {
   height: 200px;
   border-radius: 50%;
   padding: 6px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-  box-shadow: 0 6px 22px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.03);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.03);
   display: grid;
   place-items: center;
   margin-bottom: 6px;
@@ -66,7 +72,7 @@ body, html {
   height: 184px;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid rgba(255,255,255,0.06);
+  border: 4px solid rgba(255, 255, 255, 0.06);
   background: #222;
 }
 
@@ -80,7 +86,7 @@ body, html {
   align-items: center;
   gap: 14px;
   white-space: nowrap;
-  text-shadow: 0 3px 18px rgba(0,0,0,0.6);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6);
   margin-top: 4px;
 }
 
@@ -89,7 +95,7 @@ body, html {
   font-weight: 700;
   opacity: 0.9;
   font-size: 18px;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* Subtitle (monospace small) */
@@ -99,48 +105,87 @@ body, html {
   opacity: 0.9;
   margin-top: -4px;
   letter-spacing: 1px;
-  color: rgba(255,255,255,0.92);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* Social icons */
 .social {
   display: flex;
-  gap: 18px;
-  margin-top: 6px;
+  gap: 30px;
+  margin-top: 15px;
+}
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-family: "Roboto Mono", monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.social-item:hover .label {
+  color: #fff;
 }
 
 .social a {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.03);
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
   text-decoration: none;
   color: #fff;
-  font-size: 26px;
+  font-size: 32px;
   transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 /* Hover effects */
 .social a:hover {
   transform: translateY(-6px) scale(1.05);
-  background: rgba(255,255,255,0.06);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 /* Small screens adjustments */
 @media (max-width: 520px) {
-  .avatar-wrap { width: 195px; height: 195px; }
-  .avatar { width: 178px; height: 178px; }
-  .name { font-size: 28px; gap: 10px; }
-  .social a { width: 40px; height: 40px; font-size: 22px; }
-  .card { padding: 28px 16px 32px; }
+  .avatar-wrap {
+    width: 195px;
+    height: 195px;
+  }
+
+  .avatar {
+    width: 178px;
+    height: 178px;
+  }
+
+  .name {
+    font-size: 28px;
+    gap: 10px;
+  }
+
+  .social a {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 28px 16px 32px;
+  }
 }
 
 /* Accessibility: focus styles */
 .social a:focus {
-  outline: 3px solid rgba(255,255,255,0.12);
+  outline: 3px solid rgba(255, 255, 255, 0.12);
   outline-offset: 2px;
 }
